@@ -71,10 +71,25 @@ def lighthouse(site):
         runs.append(scores)
     return {c: sorted(r[c] for r in runs)[1] for c, _ in CATEGORIES}
 
+# Label widths (tenths of a px, Verdana 11px) as shields.io measures them; digits are ~7px each.
+LABEL_WIDTH = {"Performance": 690, "Accessibility": 670, "Best Practices": 770, "SEO": 230}
+
 def badge(label, score):
+    """Write a flat-square badge SVG into the repo, so the README never depends on
+    shields.io answering GitHub's image proxy (which renders a broken image when it times out)."""
     color = "0cce6b" if score >= 90 else "ffa400" if score >= 50 else "ff4e42"
-    return (f'<img src="https://img.shields.io/badge/{label.replace(" ", "%20")}-{score}-{color}'
-            f'?style=flat-square" alt="{label} {score}" />')
+    lt, vt = LABEL_WIDTH[label], 70 * len(str(score))
+    lw, vw = lt // 10 + 10, vt // 10 + 10
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{lw + vw}" height="20" role="img" aria-label="{label}: {score}">'
+           f'<title>{label}: {score}</title><g shape-rendering="crispEdges"><rect width="{lw}" height="20" fill="#555"/>'
+           f'<rect x="{lw}" width="{vw}" height="20" fill="#{color}"/></g><g fill="#fff" text-anchor="middle" '
+           f'font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="110">'
+           f'<text x="{lw * 5 + 10}" y="140" textLength="{lt}" transform="scale(.1)">{label}</text>'
+           f'<text x="{lw * 10 + vw * 5 - 10}" y="140" textLength="{vt}" transform="scale(.1)">{score}</text></g></svg>\n')
+    name = f"portfolio/badges/{label.lower().replace(' ', '-')}-{score}.svg"
+    (ROOT / name).parent.mkdir(exist_ok=True)
+    (ROOT / name).write_text(svg)
+    return f'<img src="{name}" alt="{label} {score}" />'
 
 def cell(site, scores):
     badges = "\n      ".join(badge(label, scores[c]) for c, label in CATEGORIES)
