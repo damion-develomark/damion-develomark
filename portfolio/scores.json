@@ -1,0 +1,38 @@
+{
+  "lions-den-coffee": {
+    "performance": 95,
+    "accessibility": 97,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "vincent-rappoccio": {
+    "performance": 90,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "ascend-dentistry": {
+    "performance": 95,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "porsches-pilates": {
+    "performance": 96,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "pur-therapeutics": {
+    "performance": 96,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  },
+  "pure-skin-glowback": {
+    "performance": 94,
+    "accessibility": 96,
+    "best-practices": 96,
+    "seo": 100
+  }
+}

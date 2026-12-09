@@ -29,6 +29,10 @@ def screenshot(site):
 
 PSI = "https://www.googleapis.com/pagespeedonline/v5/runPagespeed"
 SKIP_MODES = {"notApplicable", "manual", "informative"}
+SCORES = ROOT / "portfolio/scores.json"
+
+class PSIUnavailable(Exception):
+    """PageSpeed Insights refused or failed; the run keeps the last scores instead."""
 
 def psi(url):
     """One mobile PageSpeed Insights run, retried on rate limits and server errors."""
@@ -41,10 +45,10 @@ def psi(url):
                 return json.load(r)["lighthouseResult"]
         except urllib.error.HTTPError as e:
             if e.code != 429 and e.code < 500 or attempt == 4:
-                raise SystemExit(f"PSI {e.code} for {url}: {e.read().decode()[:300]}")
-        except (urllib.error.URLError, TimeoutError):
+                raise PSIUnavailable(f"PSI {e.code} for {url}: {e.read().decode()[:300]}")
+        except (urllib.error.URLError, TimeoutError) as e:
             if attempt == 4:
-                raise
+                raise PSIUnavailable(f"PSI unreachable for {url}: {e}")
         time.sleep(15 * (attempt + 1))
 
 def seo_score(lhr, preview):
@@ -92,7 +96,8 @@ def badge(label, score):
     return f'<img src="{name}" alt="{label} {score}" />'
 
 def cell(site, scores):
-    badges = "\n      ".join(badge(label, scores[c]) for c, label in CATEGORIES)
+    badges = ("\n      ".join(badge(label, scores[c]) for c, label in CATEGORIES) if scores
+              else "<sub><i>Lighthouse scores pending</i></sub>")
     return f"""    <td width="50%" valign="top">
       <a href="{site['url']}"><img src="portfolio/{site['slug']}.jpg" alt="{site['name']} homepage" /></a>
       <br /><b><a href="{site['url']}">{site['name']}</a></b>{" †" if site.get("preview") else ""}
@@ -103,12 +108,21 @@ def cell(site, scores):
 
 def main():
     cells = []
+    saved = json.loads(SCORES.read_text()) if SCORES.exists() else {}
+    psi_down = False  # once the daily quota is gone, stop asking for the rest of the run
     for site in SITES:
         print("::group::" + site["name"]); sys.stdout.flush()
         screenshot(site)
-        scores = lighthouse(site)
+        if not psi_down:
+            try:
+                saved[site["slug"]] = lighthouse(site)
+            except PSIUnavailable as e:
+                psi_down = True
+                print(f"::warning::{e} Keeping the last saved scores.")
+        scores = saved.get(site["slug"])
         print(scores); print("::endgroup::")
         cells.append(cell(site, scores))
+    SCORES.write_text(json.dumps({s["slug"]: saved[s["slug"]] for s in SITES if s["slug"] in saved}, indent=2) + "\n")
     rows = ["  <tr>\n" + "\n".join(cells[i:i + 2]) + "\n  </tr>" for i in range(0, len(cells), 2)]
     section = ("<!-- PORTFOLIO:START -->\n<table>\n" + "\n".join(rows) +
                "\n</table>\n\n<sub>Lighthouse scores are mobile via PageSpeed Insights, median of three runs, refreshed weekly. "
