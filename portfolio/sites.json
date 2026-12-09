@@ -1,4 +1,6 @@
 [
+  {"slug": "siftex", "name": "Siftex Equipment Company", "url": "https://siftex-landing-page.vercel.app",
+   "blurb": "Interactive 3D buyer's guide for an industrial flexible-connector manufacturer", "preview": true},
   {"slug": "lions-den-coffee", "name": "Lions Den Coffee Shop", "url": "https://www.lionsdencoffeeshop.com",
    "blurb": "Italian coffee shop in Southington, CT, on a custom CMS"},
   {"slug": "vincent-rappoccio", "name": "Vincent Rappoccio", "url": "https://www.vincentrappoccio.com",
