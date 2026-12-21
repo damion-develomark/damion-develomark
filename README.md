@@ -87,8 +87,8 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://pur-therapeutics.develomark-clients.workers.dev"><img src="portfolio/pur-therapeutics.jpg" alt="Pür Therapeutics homepage" /></a>
-      <br /><b><a href="https://pur-therapeutics.develomark-clients.workers.dev">Pür Therapeutics</a></b> †
+      <a href="https://www.purtherapeutics.com"><img src="portfolio/pur-therapeutics.jpg" alt="Pür Therapeutics homepage" /></a>
+      <br /><b><a href="https://www.purtherapeutics.com">Pür Therapeutics</a></b>
       <br /><sub>Advanced dentistry and TMJ care in Metairie, LA</sub>
       <br />
       <img src="portfolio/badges/performance-96.svg" alt="Performance 96" />
