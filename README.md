@@ -27,12 +27,21 @@
 <table>
   <tr>
     <td width="50%" valign="top">
+      <a href="https://avir-landing-page.vercel.app"><img src="portfolio/avir.jpg" alt="AVIR homepage" /></a>
+      <br /><b><a href="https://avir-landing-page.vercel.app">AVIR</a></b> †
+      <br /><sub>Coming-soon site for an airway, sleep and health practice in Cleveland, OH</sub>
+      <br />
+      <sub><i>Lighthouse scores pending</i></sub>
+    </td>
+    <td width="50%" valign="top">
       <a href="https://siftex-landing-page.vercel.app"><img src="portfolio/siftex.jpg" alt="Siftex Equipment Company homepage" /></a>
       <br /><b><a href="https://siftex-landing-page.vercel.app">Siftex Equipment Company</a></b> †
       <br /><sub>Interactive 3D buyer's guide for an industrial flexible-connector manufacturer</sub>
       <br />
       <sub><i>Lighthouse scores pending</i></sub>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://www.lionsdencoffeeshop.com"><img src="portfolio/lions-den-coffee.jpg" alt="Lions Den Coffee Shop homepage" /></a>
       <br /><b><a href="https://www.lionsdencoffeeshop.com">Lions Den Coffee Shop</a></b>
@@ -43,8 +52,6 @@
       <img src="portfolio/badges/best-practices-100.svg" alt="Best Practices 100" />
       <img src="portfolio/badges/seo-100.svg" alt="SEO 100" />
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://www.vincentrappoccio.com"><img src="portfolio/vincent-rappoccio.jpg" alt="Vincent Rappoccio homepage" /></a>
       <br /><b><a href="https://www.vincentrappoccio.com">Vincent Rappoccio</a></b>
@@ -55,6 +62,8 @@
       <img src="portfolio/badges/best-practices-100.svg" alt="Best Practices 100" />
       <img src="portfolio/badges/seo-100.svg" alt="SEO 100" />
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://ascendfunctionaldentistry.vercel.app"><img src="portfolio/ascend-dentistry.jpg" alt="Ascend Functional Dentistry homepage" /></a>
       <br /><b><a href="https://ascendfunctionaldentistry.vercel.app">Ascend Functional Dentistry</a></b> †
@@ -65,8 +74,6 @@
       <img src="portfolio/badges/best-practices-100.svg" alt="Best Practices 100" />
       <img src="portfolio/badges/seo-100.svg" alt="SEO 100" />
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://www.porschespilates.com"><img src="portfolio/porsches-pilates.jpg" alt="Porsches & Pilates homepage" /></a>
       <br /><b><a href="https://www.porschespilates.com">Porsches & Pilates</a></b>
@@ -77,6 +84,8 @@
       <img src="portfolio/badges/best-practices-100.svg" alt="Best Practices 100" />
       <img src="portfolio/badges/seo-100.svg" alt="SEO 100" />
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <a href="https://pur-therapeutics.develomark-clients.workers.dev"><img src="portfolio/pur-therapeutics.jpg" alt="Pür Therapeutics homepage" /></a>
       <br /><b><a href="https://pur-therapeutics.develomark-clients.workers.dev">Pür Therapeutics</a></b> †
@@ -87,8 +96,6 @@
       <img src="portfolio/badges/best-practices-100.svg" alt="Best Practices 100" />
       <img src="portfolio/badges/seo-100.svg" alt="SEO 100" />
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <a href="https://glowback.ctskin.com"><img src="portfolio/pure-skin-glowback.jpg" alt="Pure Skin: Glow Back to the 80s homepage" /></a>
       <br /><b><a href="https://glowback.ctskin.com">Pure Skin: Glow Back to the 80s</a></b>
