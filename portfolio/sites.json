@@ -1,4 +1,6 @@
 [
+  {"slug": "avir", "name": "AVIR", "url": "https://avir-landing-page.vercel.app",
+   "blurb": "Coming-soon site for an airway, sleep and health practice in Cleveland, OH", "preview": true},
   {"slug": "siftex", "name": "Siftex Equipment Company", "url": "https://siftex-landing-page.vercel.app",
    "blurb": "Interactive 3D buyer's guide for an industrial flexible-connector manufacturer", "preview": true},
   {"slug": "lions-den-coffee", "name": "Lions Den Coffee Shop", "url": "https://www.lionsdencoffeeshop.com",
